@@ -54,4 +54,4 @@ vitastra-logo-dark.png
 vitastra-logo-light.png
 miray-ziylan.png
 miray-ziylan-imza.png
-```
+Next.js framework redeploy
