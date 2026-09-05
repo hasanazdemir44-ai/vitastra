@@ -53,6 +53,5 @@ Orijinal sitedeki görseller sizde mevcutsa `public/assets/` içine ekleyin:
 vitastra-logo-dark.png
 vitastra-logo-light.png
 miray-ziylan.png
-Deployment update
 miray-ziylan-imza.png
 ```

@@ -1,0 +1,7 @@
+Bu sürüm Vercel için statik export kullanır.
+Framework Preset: Next.js
+Root Directory: ./
+Build Command: npm run build (Automatic)
+Output Directory: Vercel/Next.js otomatik algılama (elle değiştirmeyin)
+
+GitHub'a bu klasörün içindeki dosyaları repo köküne yükleyin.
