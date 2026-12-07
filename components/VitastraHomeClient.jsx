@@ -7,6 +7,55 @@ export default function VitastraHomeClient() {
   useEffect(() => {
     const cleanups = [];
 
+    // Google Places: puan, toplam yorum sayısı ve Google'ın sunduğu yorumlar.
+    // API anahtarı tarayıcıya gönderilmez; yalnızca sunucu tarafındaki route kullanır.
+    const loadGoogleReviews = async () => {
+      try {
+        const response = await fetch("/api/google-reviews", { headers: { Accept: "application/json" } });
+        if (!response.ok) return;
+        const data = await response.json();
+
+        const ratingEl = document.querySelector(".gscore .num");
+        const countEl = document.querySelector(".gscore .cnt");
+        if (ratingEl && typeof data.rating === "number") {
+          ratingEl.textContent = data.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        }
+        if (countEl && typeof data.userRatingCount === "number") {
+          const link = countEl.querySelector("a");
+          countEl.textContent = `${data.userRatingCount} Google yorumu · `;
+          if (link) countEl.appendChild(link);
+        }
+
+        const grid = document.querySelector(".review-grid");
+        if (grid && Array.isArray(data.reviews) && data.reviews.length) {
+          const fragment = document.createDocumentFragment();
+          data.reviews.forEach((review) => {
+            const card = document.createElement("div");
+            card.className = "rev rv on";
+            const paragraph = document.createElement("p");
+            paragraph.textContent = review.text || "";
+            const who = document.createElement("div");
+            who.className = "who";
+            const stars = document.createElement("span");
+            stars.className = "stars";
+            stars.textContent = "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+            const author = document.createElement("b");
+            author.textContent = review.author || "Google kullanıcısı";
+            const source = document.createElement("span");
+            source.textContent = "Danışan · Google Yorumu";
+            who.append(stars, author, source);
+            card.append(paragraph, who);
+            fragment.appendChild(card);
+          });
+          grid.replaceChildren(fragment);
+        }
+      } catch (error) {
+        // API geçici olarak erişilemezse mevcut sabit içerik ekranda kalır.
+        console.error("Google yorumları yüklenemedi:", error);
+      }
+    };
+    loadGoogleReviews();
+
     // Sticky header
     const hdr = document.getElementById("hdr");
     const onScroll = () => hdr?.classList.toggle("scrolled", window.scrollY > 10);
