@@ -76,7 +76,7 @@ export default function VitastraHomeClient() {
 
     // Smooth scroll: İletişim, Miray Ziylan ve Danışan Yorumları bağlantıları hedef bölüme hızlı ama yumuşak iner.
     const smoothAnchorLinks = Array.from(
-      document.querySelectorAll('a[href="#iletisim"], a[href="#kurucu-miray-ziylan"], a[href="#danisan-yorumlari"]')
+      document.querySelectorAll('a[href="#iletisim"], a[href="#kurucu-miray-ziylan"], a[href="#danisan-yorumlari"], a[href="#kanada-rehberi"]')
     );
 
     const smoothScrollToSection = (event) => {
