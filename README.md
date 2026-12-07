@@ -27,13 +27,13 @@ http://localhost:3000
 ## PDF bağlantıları
 
 ### Hizmetler
-- Kanada Eğitim Danışmanlığı → `/assets/kanada-egitim-rehberi.pdf`
-- Kanada Lise Danışmanlığı → `/assets/kanada-lise-egitim-rehberi.pdf`
-- VitaMinds® Değerlendirmesi → `/assets/vitaminds-lise-degerlendirme-paketi.pdf`
+- Kanada Eğitim Danışmanlığı → `https://claude.ai/artifact/9JuKkrEk1nxdnbYvKrCRYy`
+- Kanada Lise Danışmanlığı → `https://claude.ai/artifact/3SAWcgLfretrqKYGgSWXnx`
+- VitaMinds® Değerlendirmesi → `https://claude.ai/artifact/KByis2y8fiB2nvxm7B21kn#top`
 
 ### Kanada'da Eğitim
-- Kanada'da Lise → `/assets/kanada-lise-egitim-rehberi.pdf`
-- College / Lisans / Yüksek Lisans → `/assets/kanada-egitim-rehberi.pdf`
+- Kanada'da Lise → `https://claude.ai/artifact/3SAWcgLfretrqKYGgSWXnx`
+- College / Lisans / Yüksek Lisans → `https://claude.ai/artifact/9JuKkrEk1nxdnbYvKrCRYy`
 
 Eski bağlantılar da boşa düşmez. `/hizmetler/vitaminds`, `/hizmetler/kanada-egitim-danismanligi` ve `/hizmetler/kanada-lise-danismanligi` için Next.js yönlendirme sayfaları eklenmiştir ve ilgili PDF'e aktarılır.
 
@@ -42,9 +42,9 @@ Eski bağlantılar da boşa düşmez. `/hizmetler/vitaminds`, `/hizmetler/kanada
 PDF'ler hazırdır:
 
 ```text
-public/assets/kanada-egitim-rehberi.pdf
-public/assets/kanada-lise-egitim-rehberi.pdf
-public/assets/vitaminds-lise-degerlendirme-paketi.pdf
+publichttps://claude.ai/artifact/9JuKkrEk1nxdnbYvKrCRYy
+publichttps://claude.ai/artifact/3SAWcgLfretrqKYGgSWXnx
+publichttps://claude.ai/artifact/KByis2y8fiB2nvxm7B21kn#top
 ```
 
 Orijinal sitedeki görseller sizde mevcutsa `public/assets/` içine ekleyin:
@@ -54,4 +54,10 @@ vitastra-logo-dark.png
 vitastra-logo-light.png
 miray-ziylan.png
 miray-ziylan-imza.png
-Next.js framework redeploy
+```
+
+
+## Ön Değerlendirme Formu
+- Site içi form sayfası: `/on-degerlendirme`
+- Monday WorkForms iframe entegrasyonu
+- Yanıtlar Monday hesabındaki forma/panoya kaydedilir; e-posta bildirimi Monday otomasyonundan ayrıca etkinleştirilmelidir.

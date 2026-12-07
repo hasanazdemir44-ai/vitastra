@@ -323,11 +323,20 @@ nav.main button.nav-link:hover{
 
 .nav-cta{
   margin-left:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:nowrap;
 }
 
 .nav-cta .btn{
-  padding:13px 24px;
+  padding:13px 18px;
   font-size:12.5px;
+  white-space:nowrap;
+}
+
+.nav-cta .nav-form-cta{
+  border:1px solid var(--bordo);
 }
 
 .burger{
