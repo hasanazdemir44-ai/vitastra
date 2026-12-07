@@ -43,7 +43,7 @@ export async function GET() {
       userRatingCount: data.userRatingCount || 0,
       reviews: (data.reviews || []).map((review) => ({
         author: review.authorAttribution?.displayName || "Google kullanıcısı",
-        text: review.text?.text || "",
+        text: review.originalText?.text || review.text?.text || "",
         rating: review.rating || 0,
         relativeTime: review.relativePublishTimeDescription || "",
       })),
